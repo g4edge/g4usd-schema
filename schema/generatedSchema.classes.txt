@@ -5,6 +5,7 @@ assembly
 booleanSolid
 box
 cons
+cutTubs
 displacedSolid
 intersection
 logical
@@ -24,6 +25,7 @@ wrapAssembly.cpp
 wrapBooleanSolid.cpp
 wrapBox.cpp
 wrapCons.cpp
+wrapCutTubs.cpp
 wrapDisplacedSolid.cpp
 wrapIntersection.cpp
 wrapLogical.cpp

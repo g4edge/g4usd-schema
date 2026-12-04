@@ -561,6 +561,197 @@ class Tubs "Tubs"
     double z = 0
 }
 
+class CutTubs "CutTubs"
+{
+    vector3f[] accelerations (
+        customData = {
+            string userDocBrief = """If provided, 'accelerations' should be used with
+        velocities to compute positions between samples for the 'points'
+        attribute rather than interpolating between neighboring 'points'
+        samples."""
+        }
+    )
+    string angle_unit = "rad"
+    int[] cornerIndices = [] (
+        customData = {
+            string userDocBrief = """The indices of points for which a corresponding sharpness
+        value is specified in _cornerSharpnesses_ (so the size of this array
+        must match that of _cornerSharpnesses_)."""
+        }
+    )
+    float[] cornerSharpnesses = [] (
+        customData = {
+            string userDocBrief = """The sharpness values associated with a corresponding set of
+        points specified in _cornerIndices_ (so the size of this array must
+        match that of _cornerIndices_)."""
+        }
+    )
+    int[] creaseIndices = [] (
+        customData = {
+            string userDocBrief = """The indices of points grouped into sets of successive pairs
+        that identify edges to be creased."""
+        }
+    )
+    int[] creaseLengths = [] (
+        customData = {
+            string userDocBrief = """The length of this array specifies the number of creases
+        (sets of adjacent sharpened edges) on the mesh."""
+        }
+    )
+    float[] creaseSharpnesses = [] (
+        customData = {
+            string userDocBrief = "The per-crease or per-edge sharpness values for all creases."
+        }
+    )
+    uniform bool doubleSided = 0 (
+        customData = {
+            string userDocBrief = """Although some renderers treat all parametric or polygonal
+        surfaces as if they were effectively laminae with outward-facing
+        normals on both sides, some renderers derive significant optimizations
+        by considering these surfaces to have only a single outward side,
+        typically determined by control-point winding order and/or 
+        orientation."""
+        }
+    )
+    double dPhi = 0
+    float3[] extent (
+        customData = {
+            string userDocBrief = """Extent is a three dimensional range measuring the geometric
+        extent of the authored gprim in its own local space (i.e."""
+        }
+    )
+    token faceVaryingLinearInterpolation = "cornersPlus1" (
+        allowedTokens = ["none", "cornersOnly", "cornersPlus1", "cornersPlus2", "boundaries", "all"]
+        customData = {
+            string userDocBrief = '''Specifies how elements of a primvar of interpolation type
+        "faceVarying" are interpolated for subdivision surfaces.'''
+        }
+    )
+    int[] faceVertexCounts (
+        customData = {
+            string userDocBrief = """Provides the number of vertices in each face of the mesh, 
+        which is also the number of consecutive indices in _faceVertexIndices_
+        that define the face."""
+        }
+    )
+    int[] faceVertexIndices (
+        customData = {
+            string userDocBrief = """Flat list of the index (into the _points_ attribute) of each
+        vertex of each face in the mesh."""
+        }
+    )
+    string g4type = "CutTubs"
+    int[] holeIndices = [] (
+        customData = {
+            string userDocBrief = """The indices of all faces that should be treated as holes,
+        i.e."""
+        }
+    )
+    token interpolateBoundary = "edgeAndCorner" (
+        allowedTokens = ["none", "edgeOnly", "edgeAndCorner"]
+        customData = {
+            string userDocBrief = """Specifies how subdivision is applied for faces adjacent to
+        boundary edges and boundary points."""
+        }
+    )
+    string length_unit = "mm"
+    string name = "name"
+    normal3f[] normals (
+        customData = {
+            string userDocBrief = """Provide an object-space orientation for individual points, 
+        which, depending on subclass, may define a surface, curve, or free 
+        points."""
+        }
+    )
+    int nslice = 0
+    uniform token orientation = "rightHanded" (
+        allowedTokens = ["rightHanded", "leftHanded"]
+        customData = {
+            string userDocBrief = """Orientation specifies whether the gprim's surface normal 
+        should be computed using the right hand rule, or the left hand rule."""
+        }
+    )
+    double3 pHighNorm = (0, 0, 1)
+    double3 pLowNorm = (0, 0, -1)
+    point3f[] points (
+        customData = {
+            string userDocBrief = """The primary geometry attribute for all PointBased
+        primitives, describes points in (local) space."""
+        }
+    )
+    color3f[] primvars:displayColor (
+        customData = {
+            string userDocBrief = '''It is useful to have an "official" colorSet that can be used
+        as a display or modeling color, even in the absence of any specified
+        shader for a gprim.'''
+        }
+    )
+    float[] primvars:displayOpacity (
+        customData = {
+            string userDocBrief = """Companion to displayColor that specifies opacity, broken
+        out as an independent attribute rather than an rgba color, both so that
+        each can be independently overridden, and because shaders rarely consume
+        rgba parameters."""
+        }
+    )
+    rel proxyPrim (
+        customData = {
+            string userDocBrief = '''The proxyPrim relationship allows us to link a
+        prim whose purpose is "render" to its (single target)
+        purpose="proxy" prim.'''
+        }
+    )
+    uniform token purpose = "default" (
+        allowedTokens = ["default", "render", "proxy", "guide"]
+        customData = {
+            string userDocBrief = """Purpose is a classification of geometry into categories that 
+        can each be independently included or excluded from traversals of prims 
+        on a stage, such as rendering or bounding-box computation traversals."""
+        }
+    )
+    double rMax = 0
+    double rMin = 0
+    double sPhi = 0
+    uniform token subdivisionScheme = "catmullClark" (
+        allowedTokens = ["catmullClark", "loop", "bilinear", "none"]
+        customData = {
+            string userDocBrief = "The subdivision scheme to be applied to the surface."
+        }
+    )
+    token triangleSubdivisionRule = "catmullClark" (
+        allowedTokens = ["catmullClark", "smooth"]
+        customData = {
+            string userDocBrief = """Specifies an option to the subdivision rules for the
+        Catmull-Clark scheme to try and improve undesirable artifacts when
+        subdividing triangles."""
+        }
+    )
+    vector3f[] velocities (
+        customData = {
+            string userDocBrief = """If provided, 'velocities' should be used by renderers to 
+
+        compute positions between samples for the 'points' attribute, rather
+        than interpolating between neighboring 'points' samples."""
+        }
+    )
+    token visibility = "inherited" (
+        allowedTokens = ["inherited", "invisible"]
+        customData = {
+            string userDocBrief = '''Visibility is meant to be the simplest form of "pruning" 
+        visibility that is supported by most DCC apps.'''
+        }
+    )
+    uniform token[] xformOpOrder (
+        customData = {
+            string userDocBrief = """Encodes the sequence of transformation operations in the
+        order in which they should be pushed onto a transform stack while
+        visiting a UsdStage's prims in a graph traversal that will effect
+        the desired positioning for this prim and its descendant prims."""
+        }
+    )
+    double z = 0
+}
+
 class Cons "Cons"
 {
     vector3f[] accelerations (

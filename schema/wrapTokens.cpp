@@ -35,6 +35,8 @@ void wrapG4Tokens()
     _ADD_TOKEN(cls, nslicePhi);
     _ADD_TOKEN(cls, nsliceTheta);
     _ADD_TOKEN(cls, offset);
+    _ADD_TOKEN(cls, pHighNorm);
+    _ADD_TOKEN(cls, pLowNorm);
     _ADD_TOKEN(cls, rMax);
     _ADD_TOKEN(cls, rMax1);
     _ADD_TOKEN(cls, rMax2);
@@ -58,6 +60,7 @@ void wrapG4Tokens()
     _ADD_TOKEN(cls, BooleanSolid);
     _ADD_TOKEN(cls, Box);
     _ADD_TOKEN(cls, Cons);
+    _ADD_TOKEN(cls, CutTubs);
     _ADD_TOKEN(cls, DisplacedSolid);
     _ADD_TOKEN(cls, Intersection);
     _ADD_TOKEN(cls, Logical);

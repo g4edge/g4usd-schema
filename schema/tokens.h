@@ -67,7 +67,7 @@ struct G4TokensType {
     const TfToken fieldprim;
     /// \brief "g4type"
     /// 
-    /// G4VSolid, G4Box, G4Tubs, G4Cons, G4Orb, G4BooleanSolid, G4DisplacedSolid, G4Subtraction, G4Union, G4Intersection, G4MultiUnion, G4Logical, G4Assembly, G4Placement, G4Replica
+    /// G4VSolid, G4Box, G4Tubs, G4CutTubs, G4Cons, G4Orb, G4BooleanSolid, G4DisplacedSolid, G4Subtraction, G4Union, G4Intersection, G4MultiUnion, G4Logical, G4Assembly, G4Placement, G4Replica
     const TfToken g4type;
     /// \brief "kXAxis"
     /// 
@@ -117,6 +117,14 @@ struct G4TokensType {
     /// 
     /// G4Replica
     const TfToken offset;
+    /// \brief "pHighNorm"
+    /// 
+    /// G4CutTubs
+    const TfToken pHighNorm;
+    /// \brief "pLowNorm"
+    /// 
+    /// G4CutTubs
+    const TfToken pLowNorm;
     /// \brief "rMax"
     /// 
     /// G4Tubs, G4Orb
@@ -209,6 +217,10 @@ struct G4TokensType {
     /// 
     /// Schema identifier and family for G4Cons
     const TfToken Cons;
+    /// \brief "CutTubs"
+    /// 
+    /// Schema identifier and family for G4CutTubs
+    const TfToken CutTubs;
     /// \brief "DisplacedSolid"
     /// 
     /// Schema identifier and family for G4DisplacedSolid

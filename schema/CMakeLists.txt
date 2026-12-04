@@ -72,6 +72,7 @@ pxr_plugin(${PXR_PACKAGE}
 		surfaceMesh.cpp
 		polygon.cpp
 		polygonSoup.cpp
+		geometry.cpp
 		RESOURCE_FILES
 		generatedSchema.usda
 		plugInfo.json

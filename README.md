@@ -22,9 +22,9 @@ via NVIDIA Omniverse.
 * clone g4omniverse 
   * `terminal> git clone https://github.com/g4edge/g4omniverse.git`
 * Move to openusd directory 
-  * `terminal> cd openusd`
+  * `terminal> cd OpenUSD`
 * Link g4omniverse schema to extras directory 
-  * `terminal> ln -s ../g4omniverse/schema openusd/extras/g4`
+  * `terminal> ln -s ../g4usd-schema/schema OpenUSD/extras/g4`
 * edit `extras/CMakeLists.txt` to include g4 directory
 * build plugin 
   * `terminal> python build_scripts/build_usd.py ../openusd-build/`

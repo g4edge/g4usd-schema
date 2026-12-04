@@ -20,4 +20,5 @@ TF_WRAP_MODULE
     TF_WRAP(G4Logical);
     TF_WRAP(G4Placement);
     TF_WRAP(G4Assembly);
+    TF_WRAP(G4Replica);
 }

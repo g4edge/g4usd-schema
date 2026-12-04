@@ -233,6 +233,7 @@ public:
     // ===================================================================== //
     // --(BEGIN CUSTOM CODE)--
     static void InstallStageBooleanListener();
+    static void InstallStageXformListener();
     virtual bool IsInputAffected(const UsdNotice::ObjectsChanged& notice);
     bool IsOutputAffected(const UsdNotice::ObjectsChanged& notice);
 };

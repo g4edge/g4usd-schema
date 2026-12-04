@@ -300,6 +300,18 @@ public:
   }
 };
 
+class XformChangeListener : public TfWeakBase {
+public:
+  XformChangeListener() {
+    pxr::TfNotice::Register(TfCreateWeakPtr<XformChangeListener>(this),
+                            &XformChangeListener::Update);
+  }
+
+  void Update(const UsdNotice::ObjectsChanged& notice) {
+
+  }
+
+};
 PXR_NAMESPACE_CLOSE_SCOPE
 
 bool pxr::G4BooleanSolid::IsOutputAffected(const pxr::UsdNotice::ObjectsChanged& notice) {
@@ -348,4 +360,7 @@ void pxr::G4BooleanSolid::InstallStageBooleanListener() {
                           &BooleanChangeListener::Update);
 }
 
-
+void pxr::G4BooleanSolid::InstallStageXformListener() {
+  pxr::TfNotice::Register(pxr::TfCreateWeakPtr<XformChangeListener>(new XformChangeListener()),
+                          &XformChangeListener::Update);
+}

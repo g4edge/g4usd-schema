@@ -23,6 +23,7 @@ pxr_plugin(${PXR_PACKAGE}
 		vSolid
 		box
 		tubs
+		cutTubs
 		cons
 		orb
 		booleanSolid
@@ -35,6 +36,7 @@ pxr_plugin(${PXR_PACKAGE}
 		logical
 		placement
 		assembly
+		replica
 		tokens
 		VSolidAdapter
 		cgal_boolean
@@ -63,11 +65,14 @@ pxr_plugin(${PXR_PACKAGE}
 		wrapLogical.cpp
 		wrapPlacement.cpp
 		wrapAssembly.cpp
+		wrapReplica.cpp
 		wrapTokens.cpp
 
 	CPPFILES
 		surfaceMesh.cpp
-
+		polygon.cpp
+		polygonSoup.cpp
+		geometry.cpp
 		RESOURCE_FILES
 		generatedSchema.usda
 		plugInfo.json

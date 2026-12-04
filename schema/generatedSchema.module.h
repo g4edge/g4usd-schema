@@ -9,6 +9,7 @@
 TF_WRAP(G4VSolid);
 TF_WRAP(G4Box);
 TF_WRAP(G4Tubs);
+TF_WRAP(G4CutTubs);
 TF_WRAP(G4Cons);
 TF_WRAP(G4Orb);
 TF_WRAP(G4BooleanSolid);
@@ -20,4 +21,5 @@ TF_WRAP(G4MultiUnion);
 TF_WRAP(G4Logical);
 TF_WRAP(G4Assembly);
 TF_WRAP(G4Placement);
+TF_WRAP(G4Replica);
 TF_WRAP(G4Tokens);

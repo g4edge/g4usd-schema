@@ -67,6 +67,18 @@ class Tubs "Tubs" (
     int nslice = 0
 }
 
+class CutTubs "CutTubs" (
+    inherits = </Tubs>
+
+    customData = {
+        string className = "CutTubs"
+    }
+)   {
+    string g4type = "CutTubs"
+    double3 pLowNorm = (0,0,-1)
+    double3 pHighNorm = (0,0,1)
+}
+
 class Cons "Cons" (
     inherits = </VSolid>
 
@@ -219,4 +231,24 @@ class Placement "Placement" (
     string logicalprim = "none"
     double3 translation = (0,0,0)
     double3 rotation = (0,0,0)
+}
+
+class Replica "Replica" (
+    inherits = </Scope>
+
+    customData = {
+        string className = "Replica"
+    }
+) {
+    string g4type = "Replica"
+    string logicalprim = "none"
+    string motherprim = "none"
+    token axis = "kXAxis" (
+        customData = {
+            token[] allowedTokens = ["kXAxis","kYAxis","kZAxis","kRho","kRadial3D","kPhi","kUndefined"]
+        }
+    )
+    int nreplicas
+    double width
+    double offset
 }

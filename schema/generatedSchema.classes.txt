@@ -11,6 +11,7 @@ logical
 multiUnion
 orb
 placement
+replica
 subtraction
 tokens
 tubs
@@ -29,6 +30,7 @@ wrapLogical.cpp
 wrapMultiUnion.cpp
 wrapOrb.cpp
 wrapPlacement.cpp
+wrapReplica.cpp
 wrapSubtraction.cpp
 wrapTokens.cpp
 wrapTubs.cpp

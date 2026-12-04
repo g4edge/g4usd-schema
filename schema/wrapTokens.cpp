@@ -18,18 +18,23 @@ void wrapG4Tokens()
     pxr_boost::python::class_<G4TokensType, pxr_boost::python::noncopyable>
         cls("Tokens", pxr_boost::python::no_init);
     _ADD_TOKEN(cls, angle_unit);
+    _ADD_TOKEN(cls, axis);
     _ADD_TOKEN(cls, daughters);
     _ADD_TOKEN(cls, dPhi);
     _ADD_TOKEN(cls, fieldprim);
     _ADD_TOKEN(cls, g4type);
+    _ADD_TOKEN(cls, kXAxis);
     _ADD_TOKEN(cls, length_unit);
     _ADD_TOKEN(cls, limitsprim);
     _ADD_TOKEN(cls, logicalprim);
     _ADD_TOKEN(cls, materialprim);
+    _ADD_TOKEN(cls, motherprim);
     _ADD_TOKEN(cls, name);
+    _ADD_TOKEN(cls, nreplicas);
     _ADD_TOKEN(cls, nslice);
     _ADD_TOKEN(cls, nslicePhi);
     _ADD_TOKEN(cls, nsliceTheta);
+    _ADD_TOKEN(cls, offset);
     _ADD_TOKEN(cls, rMax);
     _ADD_TOKEN(cls, rMax1);
     _ADD_TOKEN(cls, rMax2);
@@ -45,6 +50,7 @@ void wrapG4Tokens()
     _ADD_TOKEN(cls, solidprims);
     _ADD_TOKEN(cls, sPhi);
     _ADD_TOKEN(cls, translation);
+    _ADD_TOKEN(cls, width);
     _ADD_TOKEN(cls, x);
     _ADD_TOKEN(cls, y);
     _ADD_TOKEN(cls, z);
@@ -58,6 +64,7 @@ void wrapG4Tokens()
     _ADD_TOKEN(cls, MultiUnion);
     _ADD_TOKEN(cls, Orb);
     _ADD_TOKEN(cls, Placement);
+    _ADD_TOKEN(cls, Replica);
     _ADD_TOKEN(cls, Subtraction);
     _ADD_TOKEN(cls, Tubs);
     _ADD_TOKEN(cls, Union);

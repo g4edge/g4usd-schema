@@ -35,6 +35,7 @@ pxr_plugin(${PXR_PACKAGE}
 		logical
 		placement
 		assembly
+		replica
 		tokens
 		VSolidAdapter
 		cgal_boolean
@@ -63,6 +64,7 @@ pxr_plugin(${PXR_PACKAGE}
 		wrapLogical.cpp
 		wrapPlacement.cpp
 		wrapAssembly.cpp
+		wrapReplica.cpp
 		wrapTokens.cpp
 
 	CPPFILES

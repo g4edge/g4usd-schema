@@ -228,7 +228,6 @@ void pxr::G4Box::InstallUpdateListener() {
 }
 
 void pxr::G4Box::Update() {
-    std::cout << "Update" << std::endl;
 
     double x;
     double y;
@@ -282,77 +281,12 @@ void pxr::G4Box::Update() {
 
     poly_soup.setMeshAttributes(pArray, vcArray, viArray);
 
-    for (auto v : pArray) {
-        std::cout << v.x << " " << v.y << " " << v.z << std::endl;
-    }
-
-    int j = 0;
-    for (auto c : vcArray) {
-        std::cout << c << " : ";
-
-        for (int i = 0 ;i<c; i++) {
-            std::cout << viArray[j+i] << " " ;
-        }
-        std::cout << std::endl;
-        j += c;
-    }
-
     auto p = GetPointsAttr();
     auto vc = GetFaceVertexCountsAttr();
     auto vi = GetFaceVertexIndicesAttr();
     p.Set(pArray);
     vc.Set(vcArray);
     vi.Set(viArray);
-
-    std::cout << "Update done" << std::endl;
-}
-
-void pxr::G4Box::UpdateOld() {
-  double x;
-  double y;
-  double z;
-  GetXAttr().Get(&x);
-  GetYAttr().Get(&y);
-  GetZAttr().Get(&z);
-
-  float xf = (float)x;
-  float yf = (float)y;
-  float zf = (float)z;
-
-  auto p = GetPointsAttr();
-  auto vc = GetFaceVertexCountsAttr();
-  auto vi = GetFaceVertexIndicesAttr();
-
-  VtArray<GfVec3f> pArray = {GfVec3f(-xf, -yf, -zf),
-                             GfVec3f(-xf,  yf, -zf),
-                             GfVec3f( xf,  yf, -zf),
-                             GfVec3f( xf, -yf, -zf),
-                             GfVec3f(-xf, -yf,  zf),
-                             GfVec3f(-xf,  yf,  zf),
-                             GfVec3f( xf,  yf,  zf),
-                             GfVec3f( xf, -yf,  zf)};
-
-  VtIntArray vcArray = {3,3,3,3,3,3,3,3,3,3,3,3};
-  VtIntArray viArray = {0,1,2,
-                        0,2,3,
-                        0,4,5,
-                        0,5,1,
-                        1,5,6,
-                        1,6,2,
-                        3,6,7,
-                        3,2,6,
-                        0,3,7,
-                        0,7,4,
-                        4,6,5,
-                        4,7,6
-  };
-
-  p.Set(pArray);
-  vc.Set(vcArray);
-  vi.Set(viArray);
-
-  // update parents
-  auto parent = GetPrim().GetParent();
 }
 
 bool pxr::G4Box::IsInputAffected(const pxr::UsdNotice::ObjectsChanged& notice) {

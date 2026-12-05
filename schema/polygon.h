@@ -17,31 +17,18 @@ PXR_NAMESPACE_OPEN_SCOPE
 
 class Polygon {
 public:
-    Polygon() {}
-
-    ~Polygon() {}
+    Polygon() = default;
+    Polygon(GfVec3f v1, GfVec3f v2, GfVec3f v3);
+    Polygon(GfVec3f v1, GfVec3f v2, GfVec3f v3, GfVec3f v4);
+    ~Polygon() = default;
 
     void addPoint(GfVec3f &v) {verts.push_back(v);}
     std::size_t vertices_size() {return verts.size(); }
     std::vector<GfVec3f> vertices() { return verts;}
 
-    void triangulate() {
-    }
-
-    void reverse() {
-        std::vector<GfVec3f> reversed(verts.rbegin(), verts.rend());
-        verts.resize(0);
-        for (auto v : reversed) {
-            verts.push_back(v);
-        }
-    }
-
-    void print() {
-        std::cout << "Polygon " << " " << verts.size() << std::endl;
-        for(auto v : verts) {
-            std::cout << v[0] << " " << v[1] << " " << v[2] << std::endl;
-        }
-    }
+    std::vector<Polygon> triangulate();
+    Polygon& reverse();
+    void print();
 
 private:
     std::vector<GfVec3f> verts;

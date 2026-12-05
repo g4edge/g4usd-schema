@@ -231,6 +231,7 @@ public:
     // --(BEGIN CUSTOM CODE)--
     void InstallUpdateListener();
     void Update();
+    void UpdateOld();
     virtual bool IsInputAffected(const pxr::UsdNotice::ObjectsChanged& notice) override;
 };
 

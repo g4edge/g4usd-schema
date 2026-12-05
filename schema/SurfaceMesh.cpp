@@ -6,8 +6,10 @@
 #include "pxr/usd/usd/typed.h"
 #include "pxr/usd/sdf/types.h"
 
-void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices, pxr::VtIntArray &indices,
-                                           pxr::VtArray<pxr::GfVec3f> &newVertices, pxr::VtIntArray &newIndices)
+void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices,
+                              pxr::VtIntArray &indices,
+                              pxr::VtArray<pxr::GfVec3f> &newVertices,
+                              pxr::VtIntArray &newIndices)
 {
     std::unordered_map<Vec3Key, int, Vec3KeyHash> vertexMap;
 
@@ -37,7 +39,8 @@ void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices, pxr::VtIntAr
     }
 }
 
-void RoundValues(pxr::GfVec3f& vertexIn, pxr::GfVec3f& vertexOut)
+void RoundValues(pxr::GfVec3f& vertexIn,
+                 pxr::GfVec3f& vertexOut)
 {
     static constexpr float Tolerance = 1e4f;  // Scaling factor for precision floating point errors
     static constexpr float RoundtoZeroThreshold = 1e-5f; // Threshold for rounding to zero
@@ -89,9 +92,10 @@ int CountEdges(pxr::VtIntArray &indices)
   return edgeSet.size();
 }
 
+void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices,
+                       const pxr::VtIntArray& faceCounts,
+                       const pxr::VtIntArray& faceIndices, Mesh& mesh) {
 
-
-void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices, const pxr::VtIntArray& faceCounts, const pxr::VtIntArray& faceIndices, Mesh& mesh) {
     std::vector<Mesh::Vertex_index> vertexHandles;
 
     // Add vertices to CGAL Mesh

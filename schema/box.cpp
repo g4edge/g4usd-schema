@@ -200,6 +200,8 @@ PXR_NAMESPACE_CLOSE_SCOPE
 
 #include <iostream>
 #include "pxr/usd/usd/notice.h"
+#include "polygon.h"
+#include "polygonSoup.h"
 
 class BoxChangeListener : public pxr::TfWeakBase {
 public:
@@ -226,6 +228,86 @@ void pxr::G4Box::InstallUpdateListener() {
 }
 
 void pxr::G4Box::Update() {
+    std::cout << "Update" << std::endl;
+
+    double x;
+    double y;
+    double z;
+    GetXAttr().Get(&x);
+    GetYAttr().Get(&y);
+    GetZAttr().Get(&z);
+
+    float xf = (float)x;
+    float yf = (float)y;
+    float zf = (float)z;
+
+    auto poly_bottom = Polygon(GfVec3f(-xf, -yf, -zf),
+                               GfVec3f(-xf,  yf, -zf),
+                               GfVec3f( xf,  yf, -zf),
+                               GfVec3f( xf, -yf, -zf));
+    auto poly_top = Polygon(GfVec3f(-xf, -yf, zf),
+                            GfVec3f(-xf,  yf, zf),
+                            GfVec3f( xf,  yf, zf),
+                            GfVec3f( xf, -yf, zf));
+    auto poly_left = Polygon(GfVec3f(-xf, -yf, -zf),
+                             GfVec3f(-xf, -yf,  zf),
+                             GfVec3f(-xf,  yf,  zf),
+                             GfVec3f(-xf,  yf, -zf));
+    auto poly_right = Polygon(GfVec3f(xf, -yf, -zf),
+                              GfVec3f(xf, -yf,  zf),
+                              GfVec3f(xf,  yf,  zf),
+                              GfVec3f(xf,  yf, -zf));
+    auto poly_back = Polygon(GfVec3f(-xf, yf, -zf),
+                             GfVec3f(-xf, yf,  zf),
+                             GfVec3f( xf, yf,  zf),
+                             GfVec3f( xf, yf, -zf));
+    auto poly_front = Polygon(GfVec3f(-xf, -yf, -zf),
+                             GfVec3f(-xf,  -yf,  zf),
+                             GfVec3f( xf,  -yf,  zf),
+                             GfVec3f( xf,  -yf, -zf));
+
+
+    auto poly_soup = PolygonSoup();
+    poly_soup.addPolygon(poly_bottom);
+    poly_soup.addPolygon(poly_top.reverse());
+    poly_soup.addPolygon(poly_left);
+    poly_soup.addPolygon(poly_right.reverse());
+    poly_soup.addPolygon(poly_back);
+    poly_soup.addPolygon(poly_front.reverse());
+    poly_soup.triangulate();
+
+    VtArray<GfVec3f> pArray;
+    VtIntArray vcArray;
+    VtIntArray viArray;
+
+    poly_soup.setMeshAttributes(pArray, vcArray, viArray);
+
+    for (auto v : pArray) {
+        std::cout << v.x << " " << v.y << " " << v.z << std::endl;
+    }
+
+    int j = 0;
+    for (auto c : vcArray) {
+        std::cout << c << " : ";
+
+        for (int i = 0 ;i<c; i++) {
+            std::cout << viArray[j+i] << " " ;
+        }
+        std::cout << std::endl;
+        j += c;
+    }
+
+    auto p = GetPointsAttr();
+    auto vc = GetFaceVertexCountsAttr();
+    auto vi = GetFaceVertexIndicesAttr();
+    p.Set(pArray);
+    vc.Set(vcArray);
+    vi.Set(viArray);
+
+    std::cout << "Update done" << std::endl;
+}
+
+void pxr::G4Box::UpdateOld() {
   double x;
   double y;
   double z;

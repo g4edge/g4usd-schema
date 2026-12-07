@@ -14,7 +14,7 @@
 #include "pxr/base/gf/matrix3f.h"
 #include "pxr/base/gf/matrix4d.h"
 
-#define CGAL_BOOLEAN_DEUBUG
+// #define CGAL_BOOLEAN_DEUBUG
 
 Surface_mesh_3* usdmesh_to_cgal(pxr::VtVec3fArray &points,
                                 pxr::VtIntArray &faceVertexCounts,
@@ -75,20 +75,20 @@ void cgal_to_usdmesh(pxr::VtVec3fArray &points,
 }
 
 PXR_NAMESPACE_OPEN_SCOPE
-void g4prim_to_meshdata(UsdPrim const& prim,
-                        VtVec3fArray &points,
-                        VtIntArray &faceVertexCounts,
-                        VtIntArray &faceVertexIndices) {
+void g4prim_to_usdmesh(UsdPrim const& prim,
+                       VtVec3fArray &points,
+                       VtIntArray &faceVertexCounts,
+                       VtIntArray &faceVertexIndices) {
 
   std::string g4type;
   prim.GetAttribute(TfToken("g4type")).Get(&g4type);
 #ifdef CGAL_BOOLEAN_DEUBUG
-  std::cout << "g4prim_to_meshdata> " << g4type << std::endl;
+  std::cout << "g4prim_to_usdmesh> " << g4type << std::endl;
 #endif
 
   if(g4type == "Subtraction" || g4type == "Union" || g4type == "Intersection") {
 #ifdef CGAL_BOOLEAN_DEUBUG
-    std::cout << "g4prim_to_meshdata> Boolean" << std::endl;
+    std::cout << "g4prim_to_usdmesh> Boolean" << std::endl;
 #endif
     std::string resultName;
     prim.GetAttribute(pxr::TfToken("solid3prim")).Get(&resultName);
@@ -98,14 +98,14 @@ void g4prim_to_meshdata(UsdPrim const& prim,
   }
   else if(g4type== "DisplacedSolid") {
 #ifdef CGAL_BOOLEAN_DEUBUG
-    std::cout << "g4prim_to_meshdata> DisplacedSolid" << std::endl;
+    std::cout << "g4prim_to_usdmesh> DisplacedSolid" << std::endl;
 #endif
     std::string displaced_g4type;
     prim.GetChildren().begin()->GetAttribute(TfToken("g4type")).Get(&displaced_g4type);
     if (displaced_g4type == "Subtraction" ||
         displaced_g4type == "Union" ||
         displaced_g4type == "Intersection") {
-      g4prim_to_meshdata(*prim.GetChildren().begin(), points, faceVertexCounts, faceVertexIndices);
+      g4prim_to_usdmesh(*prim.GetChildren().begin(), points, faceVertexCounts, faceVertexIndices);
     }
     else {
       prim.GetChildren().begin()->GetAttribute(TfToken("points")).Get(&points);
@@ -115,7 +115,7 @@ void g4prim_to_meshdata(UsdPrim const& prim,
   }
   else {
 #ifdef CGAL_BOOLEAN_DEUBUG
-    std::cout << "g4prim_to_meshdata> Geant4 solid" << std::endl;
+    std::cout << "g4prim_to_usdmesh> Geant4 solid" << std::endl;
 #endif
     prim.GetAttribute(TfToken("points")).Get(&points);
     prim.GetAttribute(TfToken("faceVertexCounts")).Get(&faceVertexCounts);
@@ -165,7 +165,7 @@ void g4usdboolean(UsdPrim const& prim, g4usdbooleanOperation op) {
 #ifdef CGAL_BOOLEAN_DEUBUG
   std::cout << "g4usdboolean> getting solid1 data" << " " << solid1Name << std::endl;
 #endif
-  g4prim_to_meshdata(solid1, points, vc, vi );
+  g4prim_to_usdmesh(solid1, points, vc, vi );
 
 #ifdef CGAL_BOOLEAN_DEUBUG
   std::cout << "g4usdboolean> got solid1 data" << std::endl;
@@ -175,7 +175,7 @@ void g4usdboolean(UsdPrim const& prim, g4usdbooleanOperation op) {
 #ifdef CGAL_BOOLEAN_DEUBUG
   std::cout << "g4usdboolean> getting solid2 data" << " " << solid2Name << std::endl;
 #endif
-  g4prim_to_meshdata(solid2, points, vc, vi );
+  g4prim_to_usdmesh(solid2, points, vc, vi );
 
 #ifdef CGAL_BOOLEAN_DEUBUG
   std::cout << "g4usdboolean> got solid2 data" << std::endl;
@@ -304,7 +304,7 @@ void g4usdboolean_multiunion(UsdPrim const& prim) {
     vc.clear();
     vi.clear();
 
-    g4prim_to_meshdata(solid, points, vc, vi );
+    g4prim_to_usdmesh(solid, points, vc, vi );
 
     if (i==0) {
 #ifdef CGAL_BOOLEAN_DEUBUG

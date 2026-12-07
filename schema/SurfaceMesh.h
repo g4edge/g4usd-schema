@@ -19,9 +19,7 @@ typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point;
 typedef CGAL::Surface_mesh<Point> Mesh;
 
-
 namespace PMP = CGAL::Polygon_mesh_processing;
-
 
 struct Vec3Key {
     static constexpr float tolerance = 1e6f;  // Scaling factor for precision

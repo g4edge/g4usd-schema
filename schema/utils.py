@@ -2,7 +2,7 @@ from pxr import G4
 
 def add_listeners(stage) :
     for x in stage.Traverse() :
-        print(x.GetName(),x.GetTypeName())
+        print("add_listener>", x.GetTypeName(), x.GetName())
         if x.GetTypeName() == "MultiUnion" :
             G4.MultiUnion(x).InstallUpdateListener()
         elif x.GetTypeName() == "DisplacedSolid" :
@@ -21,7 +21,9 @@ def add_listeners(stage) :
             G4.Subtraction(x).InstallUpdateListener()
         elif x.GetTypeName() == "Intersection" :
             G4.Intersection(x).InstallUpdateListener()
+        elif x.GetTypeName() == "Placement" :
+            G4.Placement(x).InstallUpdateListener()
         else :
-            print("Not found", x.GetName(), x.GetTypeName())
+            print("add_listener> not found", x.GetTypeName(), x.GetName())
 
 

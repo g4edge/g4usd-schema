@@ -23,27 +23,22 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-#ifndef _U01PRIMARYGENERATORACTION_H_
-#define _U01PRIMARYGENERATORACTION_H_
 
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "globals.hh"
+#ifndef _ACTIONINITIALIZATION_H_
+#define _ACTIONINITIALIZATION_H_
 
-class G4Event;
-class G4ParticleGun;
+#include "G4VUserActionInitialization.hh"
 
-/// Minimal primary generator action to demonstrate the use of GDML geometries
+/// Action initialization class.
 
-class U01PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+class ActionInitialization : public G4VUserActionInitialization
 {
-  public:
-    U01PrimaryGeneratorAction();
-    ~U01PrimaryGeneratorAction();
+    public:
+        ActionInitialization();
+virtual ~ActionInitialization();
 
-    virtual void GeneratePrimaries(G4Event* anEvent);
-
-  private:
-    G4ParticleGun* fParticleGun;
+virtual void BuildForMaster() const;
+virtual void Build() const;
 };
 
 #endif

@@ -23,22 +23,18 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-#ifndef _U01DETECTORCONSTRUCTION_H_
-#define _U01DETECTORCONSTRUCTION_H_
+#include "ActionInitialization.hh"
 
-#include "G4VUserDetectorConstruction.hh"
+#include "PrimaryGeneratorAction.hh"
 
-/// Detector construction allowing to use the geometry read from the GDML file
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
 
-class U01DetectorConstruction : public G4VUserDetectorConstruction
+ActionInitialization::~ActionInitialization() {}
+
+void ActionInitialization::BuildForMaster() const {}
+
+void ActionInitialization::Build() const
 {
-  public:
-    U01DetectorConstruction(G4VPhysicalVolume* setWorld = 0) { fWorld = setWorld; }
+  SetUserAction(new PrimaryGeneratorAction);
+}
 
-    virtual G4VPhysicalVolume* Construct() { return fWorld; }
-
-  private:
-    G4VPhysicalVolume* fWorld;
-};
-
-#endif

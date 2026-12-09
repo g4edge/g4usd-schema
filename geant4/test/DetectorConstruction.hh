@@ -22,23 +22,23 @@
 // * use  in  resulting  scientific  publications,  and indicate your *
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
-//
-//
-/// \file G01ActionInitialization.cc
-/// \brief Implementation of the G01ActionInitialization class
 
-#include "U01ActionInitialization.hh"
+#ifndef _DETECTORCONSTRUCTION_H_
+#define _DETECTORCONSTRUCTION_H_
 
-#include "U01PrimaryGeneratorAction.hh"
+#include "G4VUserDetectorConstruction.hh"
 
-U01ActionInitialization::U01ActionInitialization() : G4VUserActionInitialization() {}
+/// Detector construction allowing to use the geometry read from the GDML file
 
-U01ActionInitialization::~U01ActionInitialization() {}
-
-void U01ActionInitialization::BuildForMaster() const {}
-
-void U01ActionInitialization::Build() const
+class DetectorConstruction : public G4VUserDetectorConstruction
 {
-  SetUserAction(new U01PrimaryGeneratorAction);
-}
+  public:
+    DetectorConstruction(G4VPhysicalVolume* setWorld = 0) { fWorld = setWorld; }
 
+    virtual G4VPhysicalVolume* Construct() { return fWorld; }
+
+  private:
+    G4VPhysicalVolume* fWorld;
+};
+
+#endif

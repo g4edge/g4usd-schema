@@ -23,52 +23,27 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-#include "U01PrimaryGeneratorAction.hh"
+#ifndef _PRIMARYGENERATORACTION_H_
+#define _PRIMARYGENERATORACTION_H_
 
-#include "G4Event.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4ParticleGun.hh"
-#include "G4ParticleTable.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "globals.hh"
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+class G4Event;
+class G4ParticleGun;
 
-U01PrimaryGeneratorAction::U01PrimaryGeneratorAction()
-  : G4VUserPrimaryGeneratorAction(), fParticleGun(0)
+/// Minimal primary generator action to demonstrate the use of GDML geometries
+
+class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-  G4int n_particle = 1;
-  fParticleGun = new G4ParticleGun(n_particle);
+  public:
+    PrimaryGeneratorAction();
+    ~PrimaryGeneratorAction();
 
-  G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-  G4String particleName;
-  fParticleGun->SetParticleDefinition(particleTable->FindParticle(particleName = "geantino"));
-  fParticleGun->SetParticleEnergy(1.0 * GeV);
-  fParticleGun->SetParticlePosition(G4ThreeVector(-2.0 * m, 0.1, 0.1));
-}
+    virtual void GeneratePrimaries(G4Event* anEvent);
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+  private:
+    G4ParticleGun* fParticleGun;
+};
 
-U01PrimaryGeneratorAction::~U01PrimaryGeneratorAction()
-{
-  delete fParticleGun;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void U01PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
-{
-  G4int i = anEvent->GetEventID() % 3;
-  G4ThreeVector v(1.0, 0.0, 0.0);
-  switch (i) {
-    case 0:
-      break;
-    case 1:
-      v.setY(0.1);
-      break;
-    case 2:
-      v.setZ(0.1);
-      break;
-  }
-  fParticleGun->SetParticleMomentumDirection(v);
-  fParticleGun->GeneratePrimaryVertex(anEvent);
-}
+#endif

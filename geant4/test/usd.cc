@@ -35,9 +35,9 @@
 // --------------------------------------------------------------
 
 #include "FTFP_BERT.hh"
-#include "U01ActionInitialization.hh"
-#include "U01DetectorConstruction.hh"
-#include "U01PrimaryGeneratorAction.hh"
+#include "ActionInitialization.hh"
+#include "DetectorConstruction.hh"
+#include "PrimaryGeneratorAction.hh"
 
 #include "G4USDParser.hh"
 
@@ -64,9 +64,9 @@ int main(int argc, char** argv)
 
   auto wp =parser.GetWorldVolume();
 
-  runManager->SetUserInitialization(new U01DetectorConstruction(parser.GetWorldVolume()));
+  runManager->SetUserInitialization(new DetectorConstruction(parser.GetWorldVolume()));
   runManager->SetUserInitialization(new FTFP_BERT);
-  runManager->SetUserInitialization(new U01ActionInitialization());
+  runManager->SetUserInitialization(new ActionInitialization());
 
   G4cout << "G4RunManager : init" << G4endl;
   runManager->Initialize();

@@ -2,6 +2,9 @@
 
 #include "G4USDWriter.hh"
 
+#include <iostream>
+#include <ostream>
+
 #include "G4LogicalVolume.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4VSolid.hh"
@@ -41,10 +44,13 @@ void G4USDWriter::ProcessLogicalVolumeTop(const pxr::UsdStagePtr &stage, G4Logic
   lv_pxr.GetSolidprimAttr().Set(std::string(solid_name));
 
   // make daughters
+  pxr::VtStringArray daughterNames;
   for(size_t i=0;i<lv_top->GetNoDaughters(); i++) {
     auto dv = lv_top->GetDaughter(i);
+    daughterNames.push_back(dv->GetName());
     ProcessPhysicalVolume(stage, lv_prim, dv);
   }
+  lv_pxr.GetDaughtersAttr().Set(daughterNames);
 }
 
 void G4USDWriter::ProcessPhysicalVolumeTop(const pxr::UsdStagePtr &stage, G4VPhysicalVolume *pv_top) {
@@ -66,17 +72,32 @@ void G4USDWriter::ProcessLogicalVolume(const pxr::UsdStagePtr &stage, pxr::UsdPr
   lv_pxr.GetSolidprimAttr().Set(std::string(solid_name));
 
   // make daughters
+  pxr::VtStringArray daughterNames;
   for(size_t i=0;i<lv->GetNoDaughters(); i++) {
     auto dv = lv->GetDaughter(i);
+    daughterNames.push_back(dv->GetName());
     ProcessPhysicalVolume(stage, lv_prim, dv);
   }
+  lv_pxr.GetDaughtersAttr().Set(daughterNames);
 }
 
 void G4USDWriter::ProcessPhysicalVolume(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4VPhysicalVolume* pv)
 {
+  std::cout << "G4USDWriter::ProcessPhysicalVolume" << std::endl;
   auto pv_pxr = pxr::G4Placement::Define(stage, prim.GetPath().AppendPath(pxr::SdfPath(pv->GetName())));
   auto pv_prim = pv_pxr.GetPrim();
+
+  // process logical
   this->ProcessLogicalVolume(stage, pv_prim, pv->GetLogicalVolume());
+
+  // set position and rotation
+  auto gt = pv->GetTranslation();
+  auto gr = pv->GetRotation(); // TODO convert to XYZ rotation angles
+  pv_pxr.GetTranslationAttr().Set(pxr::GfVec3d(gt[0],gt[1], gt[2]));
+  pv_pxr.GetRotationAttr().Set(pxr::GfVec3d(0,0,0));
+
+  pv_pxr.Update();
+
 }
 
 G4String G4USDWriter::ProcessSolid(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4VSolid* solid) {

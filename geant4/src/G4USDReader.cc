@@ -243,7 +243,8 @@ G4LogicalVolume* G4USDReader::MakeLogicalVolume(pxr::UsdPrim& prim) {
   for(auto dv_name : daughterNames) {
     std::cout << "G4USDReader::MakeLogicalVolume daughter_name=" << dv_name << std::endl;
     auto dv_prim_path = prim.GetChild(pxr::TfToken(dv_name)).GetPath().GetString();
-    lv->AddDaughter(std::any_cast<G4PVPlacement*>(allGeant4Map[dv_prim_path]));
+    auto dpv = std::any_cast<G4PVPlacement*>(allGeant4Map[dv_prim_path]);
+    lv->AddDaughter(dpv);
   }
 
   return lv;

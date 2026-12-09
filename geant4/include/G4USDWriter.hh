@@ -40,6 +40,7 @@ class G4LogicalVolume;
 class G4VPhysicalVolume;
 class G4VSolid;
 class G4Box;
+class G4Tubs;
 class G4DisplacedSolid;
 class G4SubtractionSolid;
 class G4UnionSolid;
@@ -60,6 +61,7 @@ class G4USDWriter {
     void ProcessPhysicalVolume(const pxr::UsdStagePtr &stage, pxr::UsdPrim &prim, G4VPhysicalVolume *pv);
     G4String ProcessSolid(const pxr::UsdStagePtr &stage, pxr::UsdPrim &prim, G4VSolid *solid);
     G4String ProcessBox(const pxr::UsdStagePtr &stage, pxr::UsdPrim &prim, G4Box *box);
+    G4String ProcessTubs(const pxr::UsdStagePtr &stage, pxr::UsdPrim &prim, G4Tubs *tubs);
     G4String ProcessDisplaced(const pxr::UsdStagePtr &stage, pxr::UsdPrim &prin, G4DisplacedSolid *displaced);
     G4String ProcessSubtraction(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4SubtractionSolid* solid);
     G4String ProcessUnion(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4UnionSolid* solid);

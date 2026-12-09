@@ -9,6 +9,7 @@
 #include "G4VPhysicalVolume.hh"
 #include "G4VSolid.hh"
 #include "G4Box.hh"
+#include "G4Tubs.hh"
 #include "G4DisplacedSolid.hh"
 #include "G4SubtractionSolid.hh"
 #include "G4UnionSolid.hh"
@@ -20,6 +21,7 @@
 #include "g4/logical.h"
 #include "g4/placement.h"
 #include "g4/box.h"
+#include "g4/tubs.h"
 #include "g4/displacedSolid.h"
 #include "g4/subtraction.h"
 #include "g4/union.h"
@@ -106,6 +108,9 @@ G4String G4USDWriter::ProcessSolid(const pxr::UsdStagePtr &stage, pxr::UsdPrim& 
   if(dynamic_cast<G4Box*>(solid)) {
     return ProcessBox(stage, prim, dynamic_cast<G4Box*>(solid));
   }
+  if (dynamic_cast<G4Tubs*>(solid)) {
+    return ProcessTubs(stage, prim, dynamic_cast<G4Tubs*>(solid));
+  }
   else if(dynamic_cast<G4DisplacedSolid*>(solid)) {
     return ProcessDisplaced(stage, prim, dynamic_cast<G4DisplacedSolid*>(solid));
   }
@@ -138,6 +143,21 @@ G4String G4USDWriter::ProcessBox(const pxr::UsdStagePtr &stage, pxr::UsdPrim& pr
   box.Update();
 
   return box.GetPrim().GetName().GetString();
+}
+
+G4String G4USDWriter::ProcessTubs(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4Tubs* solid) {
+  std::cout << "G4USDWriter::ProcessTubs " << solid->GetName() << std::endl;
+
+  auto solid_path = prim.GetPath().AppendPath(pxr::SdfPath(solid->GetName()));
+  auto tubs = pxr::G4Tubs::Define(stage,solid_path);
+  tubs.GetRMinAttr().Set(solid->GetInnerRadius());
+  tubs.GetRMaxAttr().Set(solid->GetOuterRadius());
+  tubs.GetZAttr().Set(solid->GetZHalfLength());
+  tubs.GetSPhiAttr().Set(solid->GetStartPhiAngle());
+  tubs.GetDPhiAttr().Set(solid->GetDeltaPhiAngle());
+  tubs.Update();
+
+  return tubs.GetPrim().GetName().GetString();
 }
 
 G4String G4USDWriter::ProcessDisplaced(const pxr::UsdStagePtr &stage, pxr::UsdPrim& prim, G4DisplacedSolid* solid) {

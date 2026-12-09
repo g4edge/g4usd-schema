@@ -43,6 +43,7 @@
 #include <pxr/usd/usd/prim.h>
 
 class G4Box;
+class G4Tubs;
 class G4DisplacedSolid;
 class G4UnionSolid;
 class G4IntersectionSolid;
@@ -59,6 +60,7 @@ class G4USDReader {
     G4VPhysicalVolume *GetWorldVolume();
 
     G4Box* MakeBox(pxr::UsdPrim &prim);
+    G4Tubs* MakeTubs(pxr::UsdPrim &prim);
     G4DisplacedSolid* MakeDisplacedSolid(pxr::UsdPrim &prim);
     G4UnionSolid* MakeUnionSolid(pxr::UsdPrim &prim);
     G4IntersectionSolid* MakeIntersectionSolid(pxr::UsdPrim &prim);

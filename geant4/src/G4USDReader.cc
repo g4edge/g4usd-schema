@@ -3,6 +3,7 @@
 
 #include "G4String.hh"
 #include "G4Box.hh"
+#include "G4Tubs.hh"
 #include "G4DisplacedSolid.hh"
 #include "G4IntersectionSolid.hh"
 #include "G4UnionSolid.hh"
@@ -42,6 +43,9 @@ void G4USDReader::ProcessStage(pxr::UsdStagePtr stage) {
     std::cout << prim.GetPath().GetAsString() << " " << prim.GetTypeName() << std::endl;
     if(prim.GetTypeName() == "Box") {
       allGeant4Map[G4String(prim.GetPath().GetAsString())] = dynamic_cast<G4VSolid*>(MakeBox(prim));
+    }
+    else if(prim.GetTypeName() == "Tubs") {
+      allGeant4Map[G4String(prim.GetPath().GetAsString())] = dynamic_cast<G4VSolid*>(MakeTubs(prim));
     }
     else if(prim.GetTypeName() == "DisplacedSolid") {
       allGeant4Map[G4String(prim.GetPath().GetAsString())] = dynamic_cast<G4VSolid*>(MakeDisplacedSolid(prim));
@@ -100,6 +104,27 @@ G4Box* G4USDReader::MakeBox(pxr::UsdPrim &prim) {
   auto *box = new G4Box(prim.GetName().GetString(), dx, dy, dz);
 
   return box;
+}
+
+G4Tubs* G4USDReader::MakeTubs(pxr::UsdPrim &prim) {
+  std::cout << "G4USDReader::MakeTubs" << std::endl;
+
+  G4double rMin;
+  G4double rMax;
+  G4double z;
+  G4double sPhi;
+  G4double dPhi;
+
+  prim.GetAttribute(pxr::TfToken("rMin")).Get(&rMin);
+  prim.GetAttribute(pxr::TfToken("rMax")).Get(&rMax);
+  prim.GetAttribute(pxr::TfToken("z")).Get(&z);
+  prim.GetAttribute(pxr::TfToken("sPhi")).Get(&sPhi);
+  prim.GetAttribute(pxr::TfToken("dPhi")).Get(&dPhi);
+
+  auto *tubs = new G4Tubs(prim.GetName().GetString(),rMin,rMax,z, sPhi,dPhi);
+
+  return tubs;
+
 }
 
 G4DisplacedSolid* G4USDReader::MakeDisplacedSolid(pxr::UsdPrim &prim) {

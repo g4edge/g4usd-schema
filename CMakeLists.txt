@@ -34,6 +34,8 @@ pxr_plugin(${PXR_PACKAGE}
         vSolid
         box
         tubs
+        cons
+        orb
         booleanSolid
         subtraction
         displacedSolid
@@ -57,6 +59,8 @@ pxr_plugin(${PXR_PACKAGE}
         wrapVSolid.cpp
         wrapBox.cpp
         wrapTubs.cpp
+        wrapCons.cpp
+        wrapOrb.cpp
         wrapBooleanSolid.cpp
         wrapDisplacedSolid.cpp
         wrapIntersection.cpp

@@ -19,9 +19,7 @@ typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point;
 typedef CGAL::Surface_mesh<Point> Mesh;
 
-
 namespace PMP = CGAL::Polygon_mesh_processing;
-
 
 struct Vec3Key {
     static constexpr float tolerance = 1e6f;  // Scaling factor for precision
@@ -44,9 +42,6 @@ struct Vec3Key {
 
 inline void HashCombine(std::size_t& seed, std::size_t value) {seed ^= value + 0x9e3779b9 + (seed << 6) + (seed >> 2);}
 
-
-
-// Custom hash function for Vec3Key
 struct Vec3KeyHash {
     std::size_t operator()(const Vec3Key& v) const {
         std::size_t seed = 0;
@@ -78,17 +73,9 @@ struct EdgeHash {
     }
 };
 
-
 void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices, pxr::VtIntArray &indices, pxr::VtArray<pxr::GfVec3f> &newVertices, pxr::VtIntArray &newIndices);
-
 void RoundValues(pxr::GfVec3f& vertexIn, pxr::GfVec3f& vertexOut);
 
-std::unordered_set<Edge, EdgeHash> EdgesSet(pxr::VtIntArray &indices);
-
-int CountEdges(pxr::VtIntArray &indices);
-
 void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices, const pxr::VtIntArray& faceCounts, const pxr::VtIntArray& faceIndices, Mesh& mesh);
-
-std::unordered_map<Edge, int, EdgeHash> CheckEdgesUsedTwice(pxr::VtIntArray &indices);
 
 #endif //SURFACEMESH_H

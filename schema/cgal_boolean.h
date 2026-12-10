@@ -37,7 +37,6 @@ typedef Point_3_EPECK Point_3;
 typedef boost::graph_traits<Surface_mesh_3>::vertex_descriptor vertex_descriptor;
 
 #include "pxr/usd/usd/prim.h"
-
 #include "pxr/base/vt/array.h"
 
 enum g4usdbooleanOperation {SUBTRACTION, UNION, INTERSECTION};
@@ -50,7 +49,7 @@ void cgal_to_usdmesh(pxr::VtVec3fArray &points,
                      pxr::VtIntArray &faceVertexIndices,
                      Surface_mesh_3 *sm);
 PXR_NAMESPACE_OPEN_SCOPE
-void g4prim_to_meshdata(UsdPrim const& prim,
+void g4prim_to_usdmesh(UsdPrim const& prim,
                         VtVec3fArray &points,
                         VtIntArray &faceVertexCounts,
                         VtIntArray &faceVertexIndices);

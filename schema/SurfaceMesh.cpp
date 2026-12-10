@@ -6,8 +6,10 @@
 #include "pxr/usd/usd/typed.h"
 #include "pxr/usd/sdf/types.h"
 
-void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices, pxr::VtIntArray &indices,
-                                           pxr::VtArray<pxr::GfVec3f> &newVertices, pxr::VtIntArray &newIndices)
+void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices,
+                              pxr::VtIntArray &indices,
+                              pxr::VtArray<pxr::GfVec3f> &newVertices,
+                              pxr::VtIntArray &newIndices)
 {
     std::unordered_map<Vec3Key, int, Vec3KeyHash> vertexMap;
 
@@ -37,7 +39,8 @@ void ReplaceDuplicateVertices(pxr::VtArray<pxr::GfVec3f> &vertices, pxr::VtIntAr
     }
 }
 
-void RoundValues(pxr::GfVec3f& vertexIn, pxr::GfVec3f& vertexOut)
+void RoundValues(pxr::GfVec3f& vertexIn,
+                 pxr::GfVec3f& vertexOut)
 {
     static constexpr float Tolerance = 1e4f;  // Scaling factor for precision floating point errors
     static constexpr float RoundtoZeroThreshold = 1e-5f; // Threshold for rounding to zero
@@ -56,42 +59,10 @@ void RoundValues(pxr::GfVec3f& vertexIn, pxr::GfVec3f& vertexOut)
     vertexOut = pxr::GfVec3f(xOut, yOut, zOut);
 }
 
-std::unordered_set<Edge, EdgeHash> EdgesSet(pxr::VtIntArray &indices)
-{
-  std::unordered_set<Edge, EdgeHash> edgeSet;
+void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices,
+                       const pxr::VtIntArray& faceCounts,
+                       const pxr::VtIntArray& faceIndices, Mesh& mesh) {
 
-  for (size_t i = 0; i < indices.size(); i += 3)
-  {
-    edgeSet.insert(Edge(indices[i], indices[i + 1]));
-    edgeSet.insert(Edge(indices[i + 1], indices[i + 2]));
-    edgeSet.insert(Edge(indices[i + 2], indices[i]));
-  }
-
-  return edgeSet;
-}
-
-int CountEdges(pxr::VtIntArray &indices)
-{
-  if (indices.size() % 3 != 0)
-  {
-    std::cerr << "Error: faces list is not a multiple of 3!" << std::endl;
-    return -1;
-  }
-  std::unordered_set<Edge, EdgeHash> edgeSet;
-
-  for (size_t i = 0; i < indices.size(); i += 3)
-  {
-    edgeSet.insert(Edge(indices[i], indices[i + 1]));
-    edgeSet.insert(Edge(indices[i + 1], indices[i + 2]));
-    edgeSet.insert(Edge(indices[i + 2], indices[i]));
-  }
-
-  return edgeSet.size();
-}
-
-
-
-void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices, const pxr::VtIntArray& faceCounts, const pxr::VtIntArray& faceIndices, Mesh& mesh) {
     std::vector<Mesh::Vertex_index> vertexHandles;
 
     // Add vertices to CGAL Mesh
@@ -114,31 +85,4 @@ void ConvertToCGALMesh(const pxr::VtArray<pxr::GfVec3f>& vertices, const pxr::Vt
             std::cerr << "Warning: Skipping non-tri/quad face with " << faceSize << " vertices\n";
         }
     }
-}
-
-std::unordered_map<Edge, int, EdgeHash> CheckEdgesUsedTwice(pxr::VtIntArray &indices)
-{
-    std::unordered_map<Edge, int, EdgeHash> edgeMap;
-
-    for (size_t i = 0; i < indices.size(); i += 3)
-    {
-        std::vector<Edge> faceEdges;
-        faceEdges.push_back(Edge(indices[i], indices[i + 1]));
-        faceEdges.push_back(Edge(indices[i + 1], indices[i + 2]));
-        faceEdges.push_back(Edge(indices[i + 2], indices[i]));
-
-        for (const Edge &edge : faceEdges)
-        {
-            if (edgeMap.find(edge) == edgeMap.end())
-            {
-                edgeMap[edge] = 1;
-            }
-            else
-            {
-                edgeMap[edge] += 1;
-            }
-        }
-    }
-
-    return edgeMap;
 }
